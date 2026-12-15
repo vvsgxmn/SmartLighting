@@ -1,28 +1,29 @@
-# 基于Spring Boot+Vue3的智慧路灯管理系统
+# 基于SpringBoot+Vue的智慧路灯管理系统
 
-![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![智慧路灯](https://img.shields.io/badge/-智慧路灯-grey?style=flat-square) 
-
-## 项目介绍
+![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MyBatis](https://img.shields.io/badge/-MyBatis-000000?style=flat-square&logo=mybatis&logoColor=white) 
 
 ## 项目介绍
 
-智慧路灯管理系统是一套基于物联网技术的智慧城市照明管理平台，通过实时监控路灯设备的运行状态，实现对城市照明设施的智能化管理与运维。系统支持设备状态监测、异常告警、数据统计分析、区域设施分布管理等功能，为城市照明管理提供全方位的数据支撑。
+本系统是一款面向城市照明管理部门与现场运维人员的智慧路灯管理平台，针对传统城市路灯分布广、人工巡检发现故障滞后、电压温度等运行参数缺乏持续监测以及区域运维数据难统筹等痛点，将区域网格、设施台账、状态上报、规则告警与全屏监控大屏整合于一体，构建“设施建档—状态监测—规则预警—异常处置—大屏分析”的智慧照明运维闭环。
 
-## 功能模块
+系统采用 SpringBoot + Vue3 前后端分离架构，结合 MyBatis、Element Plus 与 ECharts 实现业务持久化与数据可视化，支持系统管理员与运维人员双角色协同；内置异常阈值规则触发告警、60 秒定时刷新全屏数据大屏及区域设施统计分析等功能，适合作为毕业设计、课程设计与物联网城市运维平台参考。
 
-- **首页概览**：展示设施总数、正常运行数、异常设施数、待处理异常数等核心指标，以及区域设施状态分布图和异常类型统计图
-- **数据大屏**：可视化监控大屏，实时展示设施状态、区域分布、运行趋势、最近异常记录等信息
-- **设施管理**：包括设施类型管理和设施信息管理，支持路灯、景观灯、庭院灯等多种类型设施的增删改查
-- **区域管理**：支持多级区域的树形结构管理，区域与设施关联
-- **状态监控**：运行状态实时监控（电压、电流、功率、温度、亮度）和状态上报功能
-- **异常管理**：异常规则配置（阈值设定）和异常记录管理（自动检测与人工处理）
-- **统计分析**：多维度数据统计，包括区域分布、异常趋势、设施类型占比等
-- **系统管理**：用户管理和角色管理，支持管理员和运维人员两种角色
+## 主要功能模块
+
+- **用户与角色权限管理**：支持管理员与运维员账号登录认证及登出管理，可在后台维护系统用户列表与角色权限分配规则
+- **首页概览与核心指标统计**：首页控制台展示设施总数、正常运行数、异常设施数及待处理告警卡片，并联动区域与异常分布图表
+- **全屏实时监控数据大屏**：提供深色主题全屏可视化大屏，每 60 秒自动刷新运行趋势、区域分布及滚动设施状态列表
+- **区域网格化划分管理**：支持对城市照明管辖区域进行增删改查，建立区域与照明设施的归属映射关系以支撑分区运维
+- **设施类型与资产台账管理**：支持维护路灯、景观灯、庭院灯等设施分类，并对具体照明设施的编号、所属区域及基础参数建档
+- **设备运行状态监控与上报**：实时监测并记录照明设施电压、温度等关键运行状态参数，支持通过状态上报页模拟或录入设备运行数据
+- **异常阈值规则配置**：内置照明设施异常判定规则管理模块，支持管理员预设电压、温度等告警阈值以自动识别故障设备
+- **异常告警记录与故障处置**：设备参数触发异常规则时自动生成告警记录，运维人员可在异常记录页面跟踪故障详情并闭环处理
+- **多维度统计分析报表**：统计分析模块按区域、设施类型与故障原因汇总历史运行及异常数据，为路灯养护决策提供数据支撑
 
 ## 技术架构
 
-- **后端**：Spring Boot 2.6.13 + MyBatis 2.2.2 + Lombok
-- **前端**：Vue 3.5 + Element Plus 2.9 + Vite 7 + ECharts 5.6 + Pinia 2.3
+- **后端**：Spring Boot 2.6.13 + MyBatis + Lombok
+- **前端**：Vue 3 + Vue Router + Pinia + Element Plus + ECharts + TypeScript + Vite
 - **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
@@ -44,13 +45,15 @@
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartlighting/08-%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86.png" alt="08-用户管理" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartlighting/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
-
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartlighting/%E8%AE%BA%E6%96%87%E5%9B%BE1.png" alt="论文图1" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartlighting/%E8%AE%BA%E6%96%87%E5%9B%BE2.png" alt="论文图2" width="600" />
 
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/smartlighting/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
+
 <!-- screenshots-end -->
+
+---
 
 ## 接毕业设计和论文
 
